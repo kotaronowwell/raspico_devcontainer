@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Pico / Pico 2: Windows OpenOCD (Arm)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "external",
+            "cwd": "${workspaceFolder}",
+            "executable": "${input:elfPath}",
+            "gdbPath": "/usr/bin/gdb-multiarch",
+            "gdbTarget": "${input:openocdAddress}",
+            "overrideLaunchCommands": [
+                "monitor reset halt",
+                "load",
+                "monitor reset halt"
+            ],
+            "runToEntryPoint": "main"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "elfPath",
+            "type": "promptString",
+            "description": "ビルド済みELFの絶対パス（対象ボードに一致するもの）",
+            "default": "${workspaceFolder}/build/app.elf"
+        },
+        {
+            "id": "openocdAddress",
+            "type": "promptString",
+            "description": "Windows OpenOCDのホスト名またはIPとポート",
+            "default": "host.docker.internal:3333"
+        }
+    ]
+}
