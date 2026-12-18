@@ -28,10 +28,12 @@
                     "--query-driver=/usr/bin/arm-none-eabi-*,/opt/riscv/riscv-toolchain-14/bin/riscv32-unknown-elf-*"
                 ],
                 "[c]": {
-                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+                    "editor.formatOnSave": true
                 },
                 "[cpp]": {
-                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+                    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+                    "editor.formatOnSave": true
                 }
             }
         }

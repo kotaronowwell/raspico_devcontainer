@@ -1,0 +1,19 @@
+# .clang-format（clang-format 15 or later）
+Language: Cpp            # C言語もCppで扱う
+BasedOnStyle: LLVM
+IndentWidth: 4
+UseTab: Never
+ColumnLimit: 100
+BreakBeforeBraces: Allman        # 好みでLinuxでもOK
+PointerAlignment: Right          # int *p; のC流儀
+InsertBraces: true               # if/forの波括弧を強制（MISRA 15.6対策）
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AlignConsecutiveMacros: Consecutive   # レジスタ定義の#defineを揃える
+AlignConsecutiveAssignments: Consecutive
+AlignTrailingComments: true
+IndentPPDirectives: AfterHash    # #if内のネストを見やすく
+SortIncludes: Never              # インクルード順依存のベンダーヘッダ対策
+ReflowComments: false            # Doxygenや図入りコメントを崩さない
+SpaceBeforeParens: ControlStatements

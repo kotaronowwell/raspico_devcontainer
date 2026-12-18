@@ -73,6 +73,11 @@ RUN set -eu; \
         rm /tmp/riscv-toolchain.tar.gz; \
     fi
 
+# --- Code formatting and linting ------------------------------------------------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        clang-format \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN apt-get update && \
     apt-get install -y ca-certificates && \
     update-ca-certificates
