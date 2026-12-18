@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     rm -f /etc/apt/apt.conf.d/docker-clean \
     && apt-get update && apt-get install -y --no-install-recommends \
-        build-essential cmake ninja-build git python3 pkg-config ca-certificates curl \
+        build-essential cmake ninja-build git python3 pre-commit codespell pkg-config ca-certificates curl \
         gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib \
         gdb-multiarch clangd clang-format \
         libusb-1.0-0-dev libhidapi-dev libjim-dev \

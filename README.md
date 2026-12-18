@@ -91,3 +91,12 @@ References:
 - [Official debugprobe repository and releases](https://github.com/raspberrypi/debugprobe)
 - [Raspberry Pi's OpenOCD fork](https://github.com/raspberrypi/openocd)
 - [Cortex-Debug configuration reference](https://github.com/Marus/cortex-debug/blob/master/debug_attributes.md)
+
+## Spell checking
+
+The Dev Container installs both Git hooks on creation. Outside the container,
+install `pre-commit` and `codespell`, then run `pre-commit install` in the repository.
+
+Codespell checks staged text files and the commit message for common English
+misspellings. If a check fails, correct the spelling, stage any file changes,
+and retry the commit. Run `pre-commit run --all-files` to check all tracked files.

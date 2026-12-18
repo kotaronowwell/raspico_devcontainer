@@ -5,7 +5,7 @@
     "mounts": [
         "source=raspico-codex-${devcontainerId},target=/home/vscode/.codex,type=volume"
     ],
-    "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.codex",
+    "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.codex && pre-commit install",
     "build": {
         "dockerfile": "Dockerfile"
     },
