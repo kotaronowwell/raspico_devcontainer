@@ -14,14 +14,24 @@ ARG TARGETARCH
 ENV DEBIAN_FRONTEND=noninteractive
 
 # --- Toolchains & build dependencies ------------------------------------
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN printf '%s\n' \
+        'Acquire::Retries "5";' \
+        'Acquire::http::Timeout "300";' \
+        'Acquire::https::Timeout "300";' \
+        > /etc/apt/apt.conf.d/80-retries
+
+# Keep downloaded packages across builds, including interrupted downloads.
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    rm -f /etc/apt/apt.conf.d/docker-clean \
+    && apt-get update && apt-get install -y --no-install-recommends \
         build-essential cmake ninja-build git python3 pkg-config ca-certificates curl \
         gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib \
-        gdb-multiarch clangd \
+        gdb-multiarch clangd clang-format \
         libusb-1.0-0-dev libhidapi-dev libjim-dev \
         autoconf automake libtool texinfo \
         usbutils minicom \
-    && rm -rf /var/lib/apt/lists/*
+    && update-ca-certificates
 
 # --- Pico SDK ------------------------------------------------------------
 RUN git clone --depth 1 --branch ${PICO_SDK_VERSION} \
@@ -73,14 +83,12 @@ RUN set -eu; \
         rm /tmp/riscv-toolchain.tar.gz; \
     fi
 
-# --- Code formatting and linting ------------------------------------------------
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        clang-format \
-    && rm -rf /var/lib/apt/lists/*
-
-RUN apt-get update && \
-    apt-get install -y ca-certificates && \
-    update-ca-certificates
-
 # Groups for USB / serial access
 RUN usermod -aG plugdev,dialout vscode
+
+# Keep the CLI outside the mounted user configuration directory.
+RUN curl -fsSL https://chatgpt.com/codex/install.sh -o /tmp/install-codex.sh \
+    && CODEX_HOME=/opt/codex CODEX_INSTALL_DIR=/usr/local/bin sh /tmp/install-codex.sh \
+    && rm /tmp/install-codex.sh \
+    && install -d -m 0700 -o vscode -g vscode /home/vscode/.codex \
+    && su - vscode -c 'codex --version'

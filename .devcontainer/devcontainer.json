@@ -2,6 +2,10 @@
     "name": "raspico",
     "remoteUser": "vscode",
     "updateRemoteUserUID": true,
+    "mounts": [
+        "source=raspico-codex-${devcontainerId},target=/home/vscode/.codex,type=volume"
+    ],
+    "postCreateCommand": "sudo chown vscode:vscode /home/vscode/.codex",
     "build": {
         "dockerfile": "Dockerfile"
     },
@@ -12,7 +16,7 @@
                 "ms-vscode.cmake-tools",
                 "marus25.cortex-debug",
                 "Anthropic.claude-code",
-                "openai.codex-audio"
+                "openai.chatgpt"
             ],
             "settings": {
                 "C_Cpp.intelliSenseEngine": "disabled",
